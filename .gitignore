@@ -1,0 +1,7 @@
+build/
+dist/
+*.old
+*.old.*
+*.log
+*.zip
+SHA256SUMS.txt
