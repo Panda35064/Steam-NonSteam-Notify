@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    编译并校验 SteamNonSteam480 (dist\wsock32.dll)。
+    编译并校验 Steam-NonSteam-Notify (dist\wsock32.dll)。
 #>
 $ErrorActionPreference = "Stop"
 

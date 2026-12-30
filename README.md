@@ -1,24 +1,24 @@
-# SteamNonSteam480 (`wsock32.dll` 伴生代理)
+# Steam 非 Steam 游戏游玩弹窗修复工具 (`Steam-NonSteam-Notify`)
 
-在不修改 Steam 本体与 `OpenSteamTool` / `Fluent-Steam-Lua` 上游源码的前提下，通过单个零外部依赖的 `wsock32.dll` 伴生 DLL，在 `steam.exe` 进程内就地改写非 Steam 快捷方式的 `ClientGamesPlayed*` (`715` / `742` / `5410`) 出站 Protobuf 帧，将其 `game_id` 替换为 `480`（Spacewar），保留原有 `game_extra_info` 游戏名称，让好友列表与上线弹窗正常显示你启动的非 Steam 游戏与假入库游戏。
+让好友列表与上线弹窗正常显示你启动的非 Steam 游戏（同时兼容假入库游戏广播），修复 Steam 长期失效的非 Steam 游戏好友通知弹窗；不改动 Steam 与 OpenSteamTool 本体，后续更新不覆盖。
 
 ## 具体使用方法
 
 打开 **PowerShell** 或 **Terminal（终端）** 输入命令即可打开安装与管理菜单：
 
 - Windows Defender 或其他杀软偶有误报拦截代理 DLL，若下载被拦截请添加 Steam 目录白名单或手动从 Release 下载。
-- 若命令行方式无法访问，可直接前往 [Releases](https://github.com/Panda35064/SteamNonSteam480/releases/latest) 下载压缩包，解压后双击运行 `一键安装.cmd` 即可使用。
+- 若命令行方式无法访问，可直接前往 [Releases](https://github.com/Panda35064/Steam-NonSteam-Notify/releases/latest) 下载压缩包，解压后双击运行 `一键安装.cmd` 即可使用。
 
 ### 官方 GitHub 命令（Windows 10 / 11）
 
 ```powershell
-irm https://raw.githubusercontent.com/Panda35064/SteamNonSteam480/main/get.ps1 | iex
+irm https://raw.githubusercontent.com/Panda35064/Steam-NonSteam-Notify/main/get.ps1 | iex
 ```
 
 ### 国内镜像加速命令（`gh-proxy.com`）
 
 ```powershell
-irm https://gh-proxy.com/https://raw.githubusercontent.com/Panda35064/SteamNonSteam480/main/get.ps1 | iex
+irm https://gh-proxy.com/https://raw.githubusercontent.com/Panda35064/Steam-NonSteam-Notify/main/get.ps1 | iex
 ```
 
 > 在线安装器支持 `[1] 安装 / 更新`、`[2] 卸载`、`[3] 查看当前状态与日志`，会自动下载最新版本并校验 `SHA256SUMS.txt`，直连失败时自动回退至 `gh-proxy.com` 镜像。
@@ -27,7 +27,7 @@ irm https://gh-proxy.com/https://raw.githubusercontent.com/Panda35064/SteamNonSt
 
 ## Release 离线包手动安装 / 卸载
 
-从 [Releases](https://github.com/Panda35064/SteamNonSteam480/releases/latest) 下载 `SteamNonSteam480-*.zip` 并解压后，直接双击：
+从 [Releases](https://github.com/Panda35064/Steam-NonSteam-Notify/releases/latest) 下载 `Steam-NonSteam-Notify-*.zip` 并解压后，直接双击：
 - **`一键安装.cmd`**：自动检测 Steam 目录（兼容 Steam 运行中自动重命名替换），安装并校验 `wsock32.dll` 的 SHA-256，不会触碰任何 OpenSteamTool 文件。
 - **`一键卸载.cmd`**：自动移除 `wsock32.dll`、`.old` 残留、旧版 `psapi.dll` 与 `spacewar_broadcast.log`，可选删除配置文件 `spacewar_broadcast.ini`。
 

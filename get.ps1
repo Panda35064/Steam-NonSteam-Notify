@@ -1,8 +1,8 @@
-# SteamNonSteam480 Online Installer / Manager
+# Steam-NonSteam-Notify Online Installer / Manager
 # Usage (PowerShell):
-#   irm https://raw.githubusercontent.com/Panda35064/SteamNonSteam480/main/get.ps1 | iex
+#   irm https://raw.githubusercontent.com/Panda35064/Steam-NonSteam-Notify/main/get.ps1 | iex
 # Mirror (gh-proxy.com):
-#   irm https://gh-proxy.com/https://raw.githubusercontent.com/Panda35064/SteamNonSteam480/main/get.ps1 | iex
+#   irm https://gh-proxy.com/https://raw.githubusercontent.com/Panda35064/Steam-NonSteam-Notify/main/get.ps1 | iex
 
 & {
     $ErrorActionPreference = "Stop"
@@ -15,7 +15,7 @@
         } catch { }
     } catch { }
 
-    $Repo = "Panda35064/SteamNonSteam480"
+    $Repo = "Panda35064/Steam-NonSteam-Notify"
     $DirectBase = "https://github.com/$Repo/releases/latest/download"
     $MirrorBase = "https://gh-proxy.com/https://github.com/$Repo/releases/latest/download"
 
@@ -132,7 +132,7 @@
             Write-Host "      运行状态：Steam 未运行（安装后直接启动即可生效）" -ForegroundColor Green
         }
 
-        $tempDir = Join-Path $env:TEMP ("SteamNonSteam480_" + [Guid]::NewGuid().ToString("N"))
+        $tempDir = Join-Path $env:TEMP ("SteamNonSteamNotify_" + [Guid]::NewGuid().ToString("N"))
         New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
 
         try {
@@ -354,7 +354,7 @@
     }
 
     Write-Host "==================================================" -ForegroundColor Cyan
-    Write-Host "  SteamNonSteam480 在线安装与管理工具" -ForegroundColor Cyan
+    Write-Host "  Steam 非 Steam 游戏游玩弹窗修复工具 (Steam-NonSteam-Notify)" -ForegroundColor Cyan
     Write-Host "  仓库：https://github.com/$Repo" -ForegroundColor Cyan
     Write-Host "==================================================" -ForegroundColor Cyan
 

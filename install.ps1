@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    安装 SteamNonSteam480 (wsock32.dll 伴生代理) 到 Steam 目录。
+    安装 Steam-NonSteam-Notify（Steam 非 Steam 游戏游玩弹窗修复工具，wsock32.dll 伴生代理）到 Steam 目录。
 .DESCRIPTION
     在不修改 Steam 本体及 OpenSteamTool / Fluent-Steam-Lua 文件的前提下，
     仅向 Steam 根目录写入 wsock32.dll，自动清理旧版 psapi.dll 与已解锁的 .old 备份。
@@ -53,7 +53,7 @@ function Resolve-SteamDirectory {
 }
 
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "  SteamNonSteam480 安装程序 (wsock32.dll 伴生代理)" -ForegroundColor Cyan
+Write-Host "  Steam-NonSteam-Notify 安装程序 (wsock32.dll 伴生代理)" -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""
 

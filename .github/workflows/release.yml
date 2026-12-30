@@ -43,16 +43,16 @@ jobs:
           foreach ($f in @("install.ps1", "uninstall.ps1", "一键安装.cmd", "一键卸载.cmd", "README.md", "LICENSE")) {
             Copy-Item -LiteralPath $f -Destination $pkgDir
           }
-          Compress-Archive -Path (Join-Path $pkgDir "*") -DestinationPath "SteamNonSteam480.zip" -Force
+          Compress-Archive -Path (Join-Path $pkgDir "*") -DestinationPath "Steam-NonSteam-Notify.zip" -Force
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SteamNonSteam480-windows-x64
+          name: Steam-NonSteam-Notify-windows-x64
           path: |
             dist/wsock32.dll
             SHA256SUMS.txt
-            SteamNonSteam480.zip
+            Steam-NonSteam-Notify.zip
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -61,5 +61,5 @@ jobs:
           files: |
             dist/wsock32.dll
             SHA256SUMS.txt
-            SteamNonSteam480.zip
+            Steam-NonSteam-Notify.zip
           generate_release_notes: true

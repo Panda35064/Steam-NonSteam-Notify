@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    从 Steam 目录卸载 SteamNonSteam480 (wsock32.dll 伴生代理)。
+    从 Steam 目录卸载 Steam-NonSteam-Notify（Steam 非 Steam 游戏游玩弹窗修复工具，wsock32.dll 伴生代理）。
 .DESCRIPTION
     仅移除 wsock32.dll、wsock32.dll.old*、旧版 psapi.dll 及 spacewar_broadcast.log；
     不会触碰 OpenSteamTool / Fluent-Steam-Lua 相关文件。
@@ -54,7 +54,7 @@ function Resolve-SteamDirectory {
 }
 
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "  SteamNonSteam480 卸载程序 (wsock32.dll 伴生代理)" -ForegroundColor Cyan
+Write-Host "  Steam-NonSteam-Notify 卸载程序 (wsock32.dll 伴生代理)" -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""
 

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal
-title SteamNonSteam480 - 一键安装
+title Steam-NonSteam-Notify - 一键安装
 
 where pwsh >nul 2>nul
 if %errorlevel%==0 (
